@@ -35,6 +35,8 @@ h2{font-weight:800;font-size:1.5rem;line-height:1.1;text-transform:uppercase;mar
 a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 28px;color:var(--muted);font-weight:300}
 footer a{color:var(--fg)}
+.soldout{margin-top:12px;align-self:flex-start;display:inline-flex;gap:.5em;background:var(--blue);color:var(--fg);outline:2px solid var(--fg);outline-offset:-2px;transform:rotate(-1.6deg);font-weight:900;text-transform:uppercase;letter-spacing:.04em;padding:14px 22px;cursor:default;user-select:none}
+.pic.so{position:relative;display:block}.pic.so img{filter:grayscale(.35) brightness(.7)}
 @media (prefers-reduced-motion:reduce){.buy{transition:none}}
 .lng{display:flex;gap:8px;align-self:flex-start}
 .lng button{font:inherit;font-weight:900;font-size:1rem;letter-spacing:.06em;background:transparent;color:var(--fg);border:2px solid var(--fg);padding:6px 14px;cursor:pointer}
@@ -57,17 +59,17 @@ footer a{color:var(--fg)}
 </div>
 <script>
 const T={
-ru:{h1:'Декабрь<br>в SCHA!',plate:'Билеты · на русском',lead:'Kulturzentrum und Theaterbühne in der Spandauer Altstadt. Здесь все события на русском языке. Нажмите «Купить билет», и откроется страница продажи на Fienta.',buy:'Купить билет',tour:'Гастроли'},
-de:{h1:'Dezember<br>im SCHA!',plate:'Tickets für deutschsprachige Gäste',lead:'Kulturzentrum und Theaterbühne in der Spandauer Altstadt. Hier finden Sie alle Vorstellungen auf Deutsch, mit deutschen Übertiteln oder im englischen Original. Mit „Ticket kaufen“ öffnet sich der Ticketverkauf bei Fienta.',buy:'Ticket kaufen',tour:'Gastspiel'}};
+ru:{h1:'Декабрь<br>в SCHA!',plate:'Билеты · на русском',lead:'Kulturzentrum und Theaterbühne in der Spandauer Altstadt. Здесь все события на русском языке. Нажмите «Купить билет», и откроется страница продажи на Fienta.',buy:'Купить билет',so:'Sold out · Билеты распроданы',tour:'Гастроли'},
+de:{h1:'Dezember<br>im SCHA!',plate:'Tickets für deutschsprachige Gäste',lead:'Kulturzentrum und Theaterbühne in der Spandauer Altstadt. Hier finden Sie alle Vorstellungen auf Deutsch, mit deutschen Übertiteln oder im englischen Original. Mit „Ticket kaufen“ öffnet sich der Ticketverkauf bei Fienta.',buy:'Ticket kaufen',so:'Ausverkauft',tour:'Gastspiel'}};
 const ut=(t)=>`<span class="lc ut">${t}</span>`, l=(t)=>`<span class="lc">${t}</span>`;
 const E=[
 {img:{ru:'0_italianamericans.jpg',de:'0_italianamericans_de.jpg'},url:'https://fienta.com/ru/kinolekciya-easy-pieces',
  date:{ru:'12 декабря · 17:30',de:'12. Dezember · 17:30'},age:'16+',t:{ru:'Italianamericans',de:'Italianamericans'},
  sub:{ru:'Кинолекция Easy Pieces о том, как итальянцы изменили американское кино',de:'Filmvortrag Easy Pieces: Wie Italiener das amerikanische Kino verändert haben'},lang:l('RU')},
-{img:'1_fantazia.jpg',url:'https://fienta.com/improvizacionnyy-spektakl-fantaziya-dlya-detey-v-buhne-scha',tour:1,
+{img:'1_fantazia.jpg',url:'https://fienta.com/improvizacionnyy-spektakl-fantaziya-dlya-detey-v-buhne-scha',tour:1,so:1,
  date:{ru:'15 декабря · 17:30',de:'15. Dezember · 17:30'},age:'3+',t:{ru:'Фантазия',de:'Fantasie'},
  sub:{ru:'Flashback Lab · импровизационный спектакль для всей семьи',de:'Flashback Lab · Improtheater für die ganze Familie'},lang:l('RU')},
-{img:'2_nezabyvaemyj.jpg',url:'https://fienta.com/nezabyvaemyy-sluchay-improvizacionnyy-spektakl-dlya-vzroslyh-v-buhne-scha',tour:1,
+{img:'2_nezabyvaemyj.jpg',url:'https://fienta.com/nezabyvaemyy-sluchay-improvizacionnyy-spektakl-dlya-vzroslyh-v-buhne-scha',tour:1,so:1,
  date:{ru:'15 декабря · 20:00',de:'15. Dezember · 20:00'},age:'16+',t:{ru:'Незабываемый случай',de:'Ein unvergesslicher Vorfall'},
  sub:{ru:'Flashback Lab · импровизационный спектакль',de:'Flashback Lab · Improtheater'},lang:l('RU')},
 {img:{ru:'3_M.jpg',de:'3_M_de.jpg'},on:['ru','de'],url:'https://fienta.com/spektakl-m-2',
@@ -95,8 +97,9 @@ function render(L){
  for(const k of ['h1','plate','lead']) document.getElementById(k).innerHTML=T[L][k];
  document.querySelectorAll('.lng button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
  document.getElementById('list').innerHTML=E.filter(e=>(e.on||['ru']).includes(L)).map(e=>{const U=pick(e.url,L);
-  const t=pick(e.t,L), btn=e.btns?`<div class="btns">${e.btns.map(b=>a(b.u,T[L].buy+' '+b[L])).join('')}</div>`:a(U,T[L].buy);
-  return `<article class="ev"><a class="pic" href="${U}" target="_blank" rel="noopener"><img src="../${pick(e.img,L)}" alt="${t}" loading="lazy" width="720" height="900"></a>
+  const t=pick(e.t,L), btn=e.so?`<p class="soldout" role="status">${T[L].so}</p>`:e.btns?`<div class="btns">${e.btns.map(b=>a(b.u,T[L].buy+' '+b[L])).join('')}</div>`:a(U,T[L].buy);
+  const im=`<img src="../${pick(e.img,L)}" alt="${t}" loading="lazy" width="720" height="900">`;
+  return `<article class="ev">${e.so?`<div class="pic so">${im}</div>`:`<a class="pic" href="${U}" target="_blank" rel="noopener">${im}</a>`}
 <div class="info"><div class="meta"><span class="date">${pick(e.date,L)}</span>${e.age?`<span class="age">${pick(e.age,L)}</span>`:''}${e.tour?`<span class="tour">${T[L].tour}</span>`:''}</div>
 <h2>${t}</h2><p class="sub">${pick(e.sub,L)}</p><p class="lang">${pick(e.lang,L)}</p>${btn}</div></article>`}).join('');
  try{localStorage.setItem('scha-lang',L)}catch(_){}
