@@ -37,6 +37,7 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 28px;color:var(--muted);font-weight:300}
 footer a{color:var(--fg)}
 .soldout{margin-top:12px;align-self:flex-start;display:inline-flex;gap:.5em;background:var(--blue);color:var(--fg);outline:2px solid var(--fg);outline-offset:-2px;transform:rotate(-1.6deg);font-weight:900;text-transform:uppercase;letter-spacing:.04em;padding:14px 22px;cursor:default;user-select:none}
+.free{margin-top:12px;align-self:flex-start;background:var(--fg);color:#000;transform:rotate(-1.6deg);font-weight:900;text-transform:uppercase;letter-spacing:.04em;padding:14px 22px}
 .note{margin:8px 0 0;font-size:.9rem;color:var(--muted)}
 .pic.so{position:relative;display:block}.pic.so img{filter:grayscale(.35) brightness(.7)}
 @media (prefers-reduced-motion:reduce){.buy{transition:none}}
@@ -61,13 +62,17 @@ footer a{color:var(--fg)}
 </div>
 <script>
 const T={
-ru:{h1:'Декабрь<br>в SCHA!',plate:'Билеты · на русском',lead:'Kulturzentrum und Theaterbühne in der Spandauer Altstadt. Здесь все события на русском языке. Нажмите «Купить билет», и откроется страница продажи на Fienta.',buy:'Купить билет',so:'Перенесено на 23 января 2027',son:'Спектакль 15 декабря перенесён. Купленные билеты действуют, их также можно обменять или вернуть.',tour:'Гастроли'},
-de:{h1:'Dezember<br>im SCHA!',plate:'Tickets für deutschsprachige Gäste',lead:'Kulturzentrum und Theaterbühne in der Spandauer Altstadt. Hier finden Sie alle Vorstellungen auf Deutsch, mit deutschen Übertiteln oder im englischen Original. Mit „Ticket kaufen“ öffnet sich der Ticketverkauf bei Fienta.',buy:'Ticket kaufen',so:'Verschoben auf den 23. Januar 2027',son:'Die Vorstellung vom 15. Dezember wurde verschoben. Gekaufte Tickets bleiben gültig und können auch umgetauscht oder erstattet werden.',tour:'Gastspiel'}};
+ru:{h1:'Декабрь<br>в SCHA!',plate:'Билеты · на русском',lead:'Kulturzentrum und Theaterbühne in der Spandauer Altstadt. Здесь все события на русском языке. Нажмите «Купить билет», и откроется страница продажи на Fienta.',buy:'Купить билет',free:'Вход свободный',fnote:'Будем рады пожертвованию (Spende) на входе. У нас можно получить штамп для розыгрыша адвент-календаря.',so:'Перенесено на 23 января 2027',son:'Спектакль 15 декабря перенесён. Купленные билеты действуют, их также можно обменять или вернуть.',tour:'Гастроли'},
+de:{h1:'Dezember<br>im SCHA!',plate:'Tickets für deutschsprachige Gäste',lead:'Kulturzentrum und Theaterbühne in der Spandauer Altstadt. Hier finden Sie alle Vorstellungen auf Deutsch, mit deutschen Übertiteln oder im englischen Original. Mit „Ticket kaufen“ öffnet sich der Ticketverkauf bei Fienta.',buy:'Ticket kaufen',free:'Eintritt frei',fnote:'Wir freuen uns über eine Spende am Eingang. Stempel für das Gewinnspiel des Adventskalenders gibt es bei uns auch.',so:'Verschoben auf den 23. Januar 2027',son:'Die Vorstellung vom 15. Dezember wurde verschoben. Gekaufte Tickets bleiben gültig und können auch umgetauscht oder erstattet werden.',tour:'Gastspiel'}};
 const ut=(t)=>`<span class="lc ut">${t}</span>`, l=(t)=>`<span class="lc">${t}</span>`;
 const E=[
 {img:{ru:'3_M.jpg',de:'3_M_de.jpg'},on:['ru','de'],url:'https://fienta.com/spektakl-m-2',
  date:{ru:'17 и 18 декабря · 20:00',de:'17. und 18. Dezember · 20:00'},age:'16+',t:{ru:'М.',de:'M.'},
  sub:{ru:'Реж. Костя Новицкий · по мотивам «Старика и моря» Эрнеста Хемингуэя',de:'Regie: Kostja Nowizki · nach „Der alte Mann und das Meer“ von Ernest Hemingway'},lang:l('RU')+ut('DE Übertitel')},
+{img:{ru:'8_kino22_ru.jpg',de:'8_kino22_de.jpg'},on:['ru','de'],free:1,
+ date:{ru:'22 декабря · 17:00',de:'22. Dezember · 17:00'},age:'',t:{ru:'Кино в SCHA!',de:'Kino im SCHA!'},
+ sub:{ru:'Фильм-секрет на английском, в оригинале. Загадка: кто остался на каникулы в пустой школе? В рамках адвент-календаря Старого Шпандау «24 Türchen – eine Altstadt»',de:'Geheimfilm im englischen Original. Rätsel: Wer blieb in den Ferien in der leeren Schule? Ein Türchen des Adventskalenders „24 Türchen – eine Altstadt“'},
+ lang:l('EN')},
 {img:'5_kino_family4.jpg',url:'https://fienta.com/rozhdestvenskoe-kino-v-buhne-scha',
  date:{ru:'26 декабря · 14:00',de:'26. Dezember · 14:00'},age:'6+',t:{ru:'Рождественское кино',de:'Weihnachtskino'},
  sub:{ru:'Семейный просмотр фильма для детей от 6 лет и их взрослых. Чай и угощения входят в билет. Какой фильм, пока секрет',de:'Familienkino für Kinder ab 6 Jahren und ihre Erwachsenen'},
@@ -96,9 +101,9 @@ function render(L){
  for(const k of ['h1','plate','lead']) document.getElementById(k).innerHTML=T[L][k];
  document.querySelectorAll('.lng button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
  document.getElementById('list').innerHTML=E.filter(e=>(e.on||['ru']).includes(L)).map(e=>{const U=pick(e.url,L);
-  const t=pick(e.t,L), btn=e.so?`<p class="soldout" role="status">${T[L].so}</p><p class="note">${T[L].son}</p>`:e.btns?`<div class="btns">${e.btns.map(b=>a(b.u,T[L].buy+' '+b[L])).join('')}</div>`:a(U,T[L].buy);
+  const t=pick(e.t,L), btn=e.free?`<p class="free">${T[L].free}</p><p class="note">${T[L].fnote}</p>`:e.so?`<p class="soldout" role="status">${T[L].so}</p><p class="note">${T[L].son}</p>`:e.btns?`<div class="btns">${e.btns.map(b=>a(b.u,T[L].buy+' '+b[L])).join('')}</div>`:a(U,T[L].buy);
   const im=`<img src="../${pick(e.img,L)}" alt="${t}" loading="lazy" width="720" height="900">`;
-  return `<article class="ev">${e.so?`<div class="pic so">${im}</div>`:`<a class="pic" href="${U}" target="_blank" rel="noopener">${im}</a>`}
+  return `<article class="ev">${e.free?`<div class="pic">${im}</div>`:e.so?`<div class="pic so">${im}</div>`:`<a class="pic" href="${U}" target="_blank" rel="noopener">${im}</a>`}
 <div class="info"><div class="meta"><span class="date">${pick(e.date,L)}</span>${e.age?`<span class="age">${pick(e.age,L)}</span>`:''}${e.tour?`<span class="tour">${T[L].tour}</span>`:''}</div>
 <h2>${t}</h2><p class="sub">${pick(e.sub,L)}</p><p class="lang">${pick(e.lang,L)}</p>${btn}</div></article>`}).join('');
  try{localStorage.setItem('scha-lang',L)}catch(_){}
