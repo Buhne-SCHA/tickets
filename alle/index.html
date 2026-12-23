@@ -62,29 +62,29 @@ footer a{color:var(--fg)}
 </div>
 <script>
 const T={
-ru:{h1:'Декабрь<br>в SCHA!',plate:'Билеты · на русском',lead:'Kulturzentrum und Theaterbühne in der Spandauer Altstadt. Здесь все события на русском языке. Нажмите «Купить билет», и откроется страница продажи на Fienta.',buy:'Купить билет',free:'Вход свободный',fnote:'Будем рады пожертвованию (Spende) на входе. У нас можно получить штамп для розыгрыша адвент-календаря.',so:'Перенесено на 23 января 2027',son:'Спектакль 15 декабря перенесён. Купленные билеты действуют, их также можно обменять или вернуть.',tour:'Гастроли'},
-de:{h1:'Dezember<br>im SCHA!',plate:'Tickets für deutschsprachige Gäste',lead:'Kulturzentrum und Theaterbühne in der Spandauer Altstadt. Hier finden Sie alle Vorstellungen auf Deutsch, mit deutschen Übertiteln oder im englischen Original. Mit „Ticket kaufen“ öffnet sich der Ticketverkauf bei Fienta.',buy:'Ticket kaufen',free:'Eintritt frei',fnote:'Wir freuen uns über eine Spende am Eingang. Stempel für das Gewinnspiel des Adventskalenders gibt es bei uns auch.',so:'Verschoben auf den 23. Januar 2027',son:'Die Vorstellung vom 15. Dezember wurde verschoben. Gekaufte Tickets bleiben gültig und können auch umgetauscht oder erstattet werden.',tour:'Gastspiel'}};
+ru:{h1:'Декабрь<br>в SCHA!',plate:'Билеты · на русском',lead:'Kulturzentrum und Theaterbühne in der Spandauer Altstadt. Здесь все события на русском языке. Нажмите «Купить билет» и выберите билеты. Продажа идёт через Fienta.',buy:'Купить билет',free:'Вход свободный',fnote:'Будем рады пожертвованию (Spende) на входе. У нас можно получить штамп для розыгрыша адвент-календаря.',so:'Перенесено на 23 января 2027',son:'Спектакль 15 декабря перенесён. Купленные билеты действуют, их также можно обменять или вернуть.',tour:'Гастроли'},
+de:{h1:'Dezember<br>im SCHA!',plate:'Tickets für deutschsprachige Gäste',lead:'Kulturzentrum und Theaterbühne in der Spandauer Altstadt. Hier finden Sie alle Vorstellungen auf Deutsch, mit deutschen Übertiteln oder im englischen Original. Klicken Sie auf „Ticket kaufen“ und wählen Sie Ihre Tickets. Der Verkauf läuft über Fienta.',buy:'Ticket kaufen',free:'Eintritt frei',fnote:'Wir freuen uns über eine Spende am Eingang. Stempel für das Gewinnspiel des Adventskalenders gibt es bei uns auch.',so:'Verschoben auf den 23. Januar 2027',son:'Die Vorstellung vom 15. Dezember wurde verschoben. Gekaufte Tickets bleiben gültig und können auch umgetauscht oder erstattet werden.',tour:'Gastspiel'}};
 const ut=(t)=>`<span class="lc ut">${t}</span>`, l=(t)=>`<span class="lc">${t}</span>`;
 const E=[
-{img:{ru:'3_M.jpg',de:'3_M_de.jpg'},on:['ru','de'],url:'https://fienta.com/spektakl-m-2',
+{img:{ru:'3_M.jpg',de:'3_M_de.jpg'},on:['ru','de'],url:'https://fienta.com/spektakl-m-2',bis:'2026-12-18T20:00+01:00',
  date:{ru:'17 и 18 декабря · 20:00',de:'17. und 18. Dezember · 20:00'},age:'16+',t:{ru:'М.',de:'M.'},
  sub:{ru:'Реж. Костя Новицкий · по мотивам «Старика и моря» Эрнеста Хемингуэя · 80 минут (1 ч 20 мин)',de:'Regie: Kostya Novitskiy · nach „Der alte Mann und das Meer“ von Ernest Hemingway · 80 Min.'},lang:l('RU')+ut('DE Übertitel')},
 {img:{ru:'8_kino22p_ru.jpg',de:'8_kino22p_de.jpg'},on:['ru','de'],free:1,
  date:{ru:'22 декабря · 17:00',de:'22. Dezember · 17:00'},age:'',t:{ru:'Кино в SCHA!',de:'Kino im SCHA!'},
  sub:{ru:'Фильм-секрет на английском, в оригинале. Загадка: кто остался на каникулы в пустой школе? В рамках адвент-календаря Старого Шпандау «24 Türchen – eine Altstadt»',de:'Geheimfilm im englischen Original. Rätsel: Wer blieb in den Ferien in der leeren Schule? Ein Türchen des Adventskalenders „24 Türchen – eine Altstadt“'},
  lang:l('EN')},
-{img:'5_kino_family5.jpg',url:'https://fienta.com/rozhdestvenskoe-kino-v-buhne-scha',
+{img:'5_kino_family5.jpg',url:'https://fienta.com/rozhdestvenskoe-kino-v-buhne-scha',bis:'2026-12-26T14:00+01:00',
  date:{ru:'26 декабря · 14:00',de:'26. Dezember · 14:00'},age:'6+',t:{ru:'Рождественское кино',de:'Weihnachtskino'},
  sub:{ru:'Семейный просмотр фильма для детей от 6 лет и их взрослых. Чай и угощения входят в билет. Какой фильм, пока секрет. Загадка: что ждёт за дверцей старого шкафа?',de:'Familienkino für Kinder ab 6 Jahren und ihre Erwachsenen'},
  lang:l('RU')},
-{img:{ru:'7_korova_ru.jpg',de:'7_korova_de.jpg'},on:['ru','de'],url:{ru:'https://fienta.com/ru/spektakl-korova-na-ldu-dlya-vsey-semi',de:'https://fienta.com/de/217878'},
+{img:{ru:'7_korova_ru.jpg',de:'7_korova_de.jpg'},on:['ru','de'],url:{ru:'https://fienta.com/ru/spektakl-korova-na-ldu-dlya-vsey-semi',de:'https://fienta.com/de/217878'},bis:{ru:'2026-12-28T18:00+01:00',de:'2026-12-29T14:00+01:00'},
  date:{ru:'28 декабря · 15:00 и 18:00',de:'29. Dezember · 11:00 und 14:00'},age:'3+',t:{ru:'Корова на льду',de:'Die Kuh auf dem Eis'},
  sub:{ru:'Семейный спектакль по сказке Антона Сои · реж. Роман Бокланов',de:'Familienstück nach dem Märchen von Anton Soja · Regie: Roman Boklanov'},
  lang:{ru:l('RU'),de:l('DE')}},
-{img:{ru:'4_plintus.jpg',de:'4_plintus_de.jpg'},on:['ru','de'],url:'https://fienta.com/spektakl-pohoronite-menya-za-plintusom-2',tour:1,
+{img:{ru:'4_plintus.jpg',de:'4_plintus_de.jpg'},on:['ru','de'],url:'https://fienta.com/spektakl-pohoronite-menya-za-plintusom-2',bis:'2026-12-30T18:00+01:00',tour:1,
  date:{ru:'29 и 30 декабря · 18:00',de:'29. und 30. Dezember · 18:00'},age:'16+',t:{ru:'Похороните меня за плинтусом',de:'Begrabt mich hinter der Fußleiste'},
  sub:{ru:'Моноспектакль по повести Павла Санаева · реж. Роман Бокланов',de:'Solostück nach dem Roman von Pavel Sanaev · Regie: Roman Boklanov'},lang:l('RU')+ut('DE Übertitel')},
-{img:'6_ny.jpg',url:'https://fienta.com/novogodnyaya-noch-v-buhne-scha',
+{img:'6_ny.jpg',url:'https://fienta.com/novogodnyaya-noch-v-buhne-scha',bis:'2026-12-31T21:00+01:00',
  date:{ru:'31 декабря · с 21:00',de:'31. Dezember · ab 21:00'},age:'',t:{ru:'Празднуем Новый год в SCHA!',de:'Wir feiern Silvester im SCHA!'},
  sub:{ru:'Встреча Нового года с 21:00 и до 2027',de:'Silvester feiern ab 21:00 bis ins Jahr 2027'},lang:{ru:l('RU')+' но возможны сюрпризы',de:l('RU')+' Überraschungen möglich'}},
 {img:'1_fantazia.jpg',url:'https://fienta.com/improvizacionnyy-spektakl-fantaziya-dlya-detey-v-buhne-scha',tour:1,so:1,
@@ -95,15 +95,16 @@ const E=[
  sub:{ru:'Flashback Lab · импровизационный спектакль',de:'Flashback Lab · Improtheater'},lang:l('RU')}
 ];
 const pick=(v,L)=>typeof v==='object'&&v!==null?v[L]:v;
-const a=(u,txt)=>`<a class="buy" href="${u}" target="_blank" rel="noopener">${txt} <span aria-hidden="true">→</span></a>`;
+const bis=b=>b?` data-bis="${b}"`:'';
+const a=(u,txt,b)=>`<a class="buy" href="${u}"${bis(b)} target="_blank" rel="noopener">${txt} <span aria-hidden="true">→</span></a>`;
 function render(L){
  document.documentElement.lang=L;
  for(const k of ['h1','plate','lead']) document.getElementById(k).innerHTML=T[L][k];
  document.querySelectorAll('.lng button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
  document.getElementById('list').innerHTML=E.filter(e=>(e.on||['ru']).includes(L)).map(e=>{const U=pick(e.url,L);
-  const t=pick(e.t,L), btn=e.free?`<p class="free">${T[L].free}</p><p class="note">${T[L].fnote}</p>`:e.so?`<p class="soldout" role="status">${T[L].so}</p><p class="note">${T[L].son}</p>`:e.btns?`<div class="btns">${e.btns.map(b=>a(b.u,T[L].buy+' '+b[L])).join('')}</div>`:a(U,T[L].buy);
+  const t=pick(e.t,L), btn=e.free?`<p class="free">${T[L].free}</p><p class="note">${T[L].fnote}</p>`:e.so?`<p class="soldout" role="status">${T[L].so}</p><p class="note">${T[L].son}</p>`:e.btns?`<div class="btns">${e.btns.map(b=>a(b.u,T[L].buy+' '+b[L])).join('')}</div>`:a(U,T[L].buy,pick(e.bis,L));
   const im=`<img src="../${pick(e.img,L)}" alt="${t}" loading="lazy" width="720" height="900">`;
-  return `<article class="ev">${e.free?`<div class="pic">${im}</div>`:e.so?`<div class="pic so">${im}</div>`:`<a class="pic" href="${U}" target="_blank" rel="noopener">${im}</a>`}
+  return `<article class="ev">${e.free?`<div class="pic">${im}</div>`:e.so?`<div class="pic so">${im}</div>`:`<a class="pic" href="${U}"${bis(pick(e.bis,L))} target="_blank" rel="noopener">${im}</a>`}
 <div class="info"><div class="meta"><span class="date">${pick(e.date,L)}</span>${e.age?`<span class="age">${pick(e.age,L)}</span>`:''}${e.tour?`<span class="tour">${T[L].tour}</span>`:''}</div>
 <h2>${t}</h2><p class="sub">${pick(e.sub,L)}</p><p class="lang">${pick(e.lang,L)}</p>${btn}</div></article>`}).join('');
  try{localStorage.setItem('scha-lang',L)}catch(_){}
@@ -114,5 +115,16 @@ if(!['ru','de'].includes(L)) L=(navigator.language||'').toLowerCase().startsWith
 document.querySelectorAll('.lng button').forEach(b=>b.addEventListener('click',()=>render(b.dataset.l)));
 render(L);
 </script>
+<script>
+// Окно покупки Fienta поверх страницы. Если embed.js не загрузится, ссылки просто откроют Fienta.
+// data-bis = начало последнего показа. Без data-bis или после этого времени ссылка открывается в новой вкладке:
+// для прошедших событий Fienta показывает в окне страницу организатора без кнопки «закрыть».
+window.fientaSettings={link_selector:'a[data-bis]',background:'rgba(0, 0, 0, 0.75)',border_radius:'0px'};
+document.addEventListener('click',e=>{
+ const k=e.target.closest('a[data-bis]');
+ if(k&&(e.ctrlKey||e.metaKey||e.shiftKey||!(Date.now()<Date.parse(k.dataset.bis)))) e.stopPropagation();
+},true);
+</script>
+<script src="https://fienta.com/embed.js" defer></script>
 </body>
 </html>
