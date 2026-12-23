@@ -92,7 +92,7 @@ footer a{color:var(--fg)}
 // Окно покупки Fienta поверх страницы. Если embed.js не загрузится, ссылки просто откроют Fienta.
 // data-bis = начало последнего показа. Без data-bis или после этого времени ссылка открывается в новой вкладке:
 // для прошедших событий Fienta показывает в окне страницу организатора без кнопки «закрыть».
-window.fientaSettings={link_selector:'a[data-bis]',background:'rgba(0, 0, 0, 0.75)',border_radius:'0px'};
+window.fientaSettings={link_selector:'a[data-bis]',background:'rgba(0, 0, 0, 0.75)',border_radius:'0px',descriptionEnabled:true};
 document.addEventListener('click',e=>{
  const k=e.target.closest('a[data-bis]');
  if(k&&(e.ctrlKey||e.metaKey||e.shiftKey||!(Date.now()<Date.parse(k.dataset.bis)))) e.stopPropagation();
