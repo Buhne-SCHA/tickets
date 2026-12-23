@@ -63,16 +63,9 @@ footer a{color:var(--fg)}
 <script>
 const T={
 ru:{h1:'Декабрь<br>в SCHA!',plate:'Билеты · на русском',lead:'Kulturzentrum und Theaterbühne in der Spandauer Altstadt. Здесь все события на русском языке. Нажмите «Купить билет» и выберите билеты. Продажа идёт через Fienta.',buy:'Купить билет',free:'Вход свободный',fnote:'Будем рады пожертвованию (Spende) на входе. У нас можно получить штамп для розыгрыша адвент-календаря.',so:'Перенесено на 23 января 2027',son:'Спектакль 15 декабря перенесён. Купленные билеты действуют, их также можно обменять или вернуть.',tour:'Гастроли'},
-de:{h1:'Dezember<br>im SCHA!',plate:'Tickets für deutschsprachige Gäste',lead:'Kulturzentrum und Theaterbühne in der Spandauer Altstadt. Hier finden Sie alle Vorstellungen auf Deutsch, mit deutschen Übertiteln oder im englischen Original. Klicken Sie auf „Ticket kaufen“ und wählen Sie Ihre Tickets. Der Verkauf läuft über Fienta.',buy:'Ticket kaufen',free:'Eintritt frei',fnote:'Wir freuen uns über eine Spende am Eingang. Stempel für das Gewinnspiel des Adventskalenders gibt es bei uns auch.',so:'Verschoben auf den 23. Januar 2027',son:'Die Vorstellung vom 15. Dezember wurde verschoben. Gekaufte Tickets bleiben gültig und können auch umgetauscht oder erstattet werden.',tour:'Gastspiel'}};
+de:{h1:'Dezember<br>im SCHA!',plate:'Tickets für deutschsprachige Gäste',lead:'Kulturzentrum und Theaterbühne in der Spandauer Altstadt. Hier finden Sie alle Vorstellungen auf Deutsch oder mit deutschen Übertiteln. Klicken Sie auf „Ticket kaufen“ und wählen Sie Ihre Tickets. Der Verkauf läuft über Fienta.',buy:'Ticket kaufen',free:'Eintritt frei',fnote:'Wir freuen uns über eine Spende am Eingang. Stempel für das Gewinnspiel des Adventskalenders gibt es bei uns auch.',so:'Verschoben auf den 23. Januar 2027',son:'Die Vorstellung vom 15. Dezember wurde verschoben. Gekaufte Tickets bleiben gültig und können auch umgetauscht oder erstattet werden.',tour:'Gastspiel'}};
 const ut=(t)=>`<span class="lc ut">${t}</span>`, l=(t)=>`<span class="lc">${t}</span>`;
 const E=[
-{img:{ru:'3_M.jpg',de:'3_M_de.jpg'},on:['ru','de'],url:'https://fienta.com/spektakl-m-2',bis:'2026-12-18T20:00+01:00',
- date:{ru:'17 и 18 декабря · 20:00',de:'17. und 18. Dezember · 20:00'},age:'16+',t:{ru:'М.',de:'M.'},
- sub:{ru:'Реж. Костя Новицкий · по мотивам «Старика и моря» Эрнеста Хемингуэя · 80 минут (1 ч 20 мин)',de:'Regie: Kostya Novitskiy · nach „Der alte Mann und das Meer“ von Ernest Hemingway · 80 Min.'},lang:l('RU')+ut('DE Übertitel')},
-{img:{ru:'8_kino22p_ru.jpg',de:'8_kino22p_de.jpg'},on:['ru','de'],free:1,
- date:{ru:'22 декабря · 17:00',de:'22. Dezember · 17:00'},age:'',t:{ru:'Кино в SCHA!',de:'Kino im SCHA!'},
- sub:{ru:'Фильм-секрет на английском, в оригинале. Загадка: кто остался на каникулы в пустой школе? В рамках адвент-календаря Старого Шпандау «24 Türchen – eine Altstadt»',de:'Geheimfilm im englischen Original. Rätsel: Wer blieb in den Ferien in der leeren Schule? Ein Türchen des Adventskalenders „24 Türchen – eine Altstadt“'},
- lang:l('EN')},
 {img:'5_kino_family5.jpg',url:'https://fienta.com/rozhdestvenskoe-kino-v-buhne-scha',bis:'2026-12-26T14:00+01:00',
  date:{ru:'26 декабря · 14:00',de:'26. Dezember · 14:00'},age:'6+',t:{ru:'Рождественское кино',de:'Weihnachtskino'},
  sub:{ru:'Семейный просмотр фильма для детей от 6 лет и их взрослых. Чай и угощения входят в билет. Какой фильм, пока секрет. Загадка: что ждёт за дверцей старого шкафа?',de:'Familienkino für Kinder ab 6 Jahren und ihre Erwachsenen'},
